@@ -46,7 +46,7 @@ jobs:
           echo "args=$ARGS" >> "$GITHUB_OUTPUT"
 
       - name: SonarQube Cloud Scan
-        uses: SonarSource/sonarqube-scan-action@v5
+        uses: SonarSource/sonarqube-scan-action@v6
         env:
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
         with:
@@ -57,4 +57,5 @@ jobs:
             ${{ steps.sonar_ref.outputs.args }}
             -Dsonar.sources=.
             -Dsonar.python.version=3.12
-            -Dsonar.exclusions=**/*.md,.venv/**,venv/**
+            -Dsonar.tests=tests
+            -Dsonar.exclusions=tests/**,**/__pycache__/**,**/*.md,.venv/**,venv/**
